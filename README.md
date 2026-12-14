@@ -44,6 +44,11 @@ The `dashboard` field is the dashboard's URL path, as it appears in the browser 
 | `dashboard_bridge.list_versions` | `dashboard` | Stored versions, newest first (id, time, note, number of views) |
 | `dashboard_bridge.get_version` | `dashboard`, `version_id` | One version including its config |
 | `dashboard_bridge.restore_version` | `dashboard`, `version_id` | Puts the version back; the replaced config is backed up first |
+| `dashboard_bridge.get_view` | `dashboard`, `path` | One view, its place, and the path and title of every view |
+| `dashboard_bridge.save_view` | `dashboard`, `view`, `position` (optional), `note` (optional) | Adds the view, or replaces the view with the same `path`; the rest of the dashboard is kept |
+| `dashboard_bridge.delete_view` | `dashboard`, `path`, `note` (optional) | Removes the view with that path |
+
+Every change, including the view actions, backs up the whole dashboard first. A view needs a `path` (the part of the URL after the dashboard: `/dashboard-hemma/energi` → `energi`). `position` counts from 0; without it a new view goes last and a replaced view keeps its place.
 
 ### Examples
 
@@ -68,6 +73,21 @@ data:
       - title: Energi
         path: energi
         cards: []
+```
+
+Add or update one view, without sending the rest of the dashboard:
+
+```yaml
+action: dashboard_bridge.save_view
+data:
+  dashboard: dashboard-hemma
+  position: 1
+  note: Energy view
+  view:
+    title: Energi
+    path: energi
+    type: sections
+    sections: []
 ```
 
 Undo the last change:
@@ -107,6 +127,7 @@ Code layout:
 | File | Responsibility |
 |---|---|
 | `history.py` | Versions: keep, trim, find, serialize. Plain Python, no Home Assistant imports. |
+| `views.py` | Find, add, replace and remove one view in a config. Plain Python. |
 | `bridge.py` | The rules: allow-list, validation, backup before every change. |
 | `dashboards.py` | The only module that touches Home Assistant's dashboard internals. |
 | `storage.py` | Persists the history in `.storage`. |

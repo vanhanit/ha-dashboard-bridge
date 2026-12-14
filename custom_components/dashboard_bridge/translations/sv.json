@@ -44,6 +44,9 @@
     },
     "version_not_found": {
       "message": "Version {version_id} av kontrollpanelen {dashboard} finns inte."
+    },
+    "view_not_found": {
+      "message": "Instrumentpanelen {dashboard} har ingen vy med sökvägen {path}."
     }
   },
   "services": {
@@ -115,6 +118,60 @@
         "version_id": {
           "name": "Version",
           "description": "ID för en sparad version, från list_versions."
+        }
+      }
+    },
+    "get_view": {
+      "name": "Hämta vy",
+      "description": "Returnerar en vy i en tillåten instrumentpanel, hittad via sin sökväg, och en lista över alla vyer.",
+      "fields": {
+        "dashboard": {
+          "name": "Instrumentpanel",
+          "description": "Instrumentpanelens URL-sökväg, t.ex. 'dashboard-hemma'. Använd 'lovelace' för standardpanelen."
+        },
+        "path": {
+          "name": "Vyns sökväg",
+          "description": "Vyns sökväg, delen av URL:en efter instrumentpanelen, t.ex. 'energi'."
+        }
+      }
+    },
+    "save_view": {
+      "name": "Spara vy",
+      "description": "Lägger till en vy i en tillåten instrumentpanel, eller ersätter vyn med samma sökväg. Resten av panelen behålls. Den nuvarande konfigurationen sparas först som en version.",
+      "fields": {
+        "dashboard": {
+          "name": "Instrumentpanel",
+          "description": "Instrumentpanelens URL-sökväg, t.ex. 'dashboard-hemma'. Använd 'lovelace' för standardpanelen."
+        },
+        "view": {
+          "name": "Vy",
+          "description": "Hela vyns konfiguration. Den behöver en 'path'."
+        },
+        "position": {
+          "name": "Position",
+          "description": "Var vyn placeras, 0 = först. Utan den hamnar en ny vy sist och en ersatt vy behåller sin plats."
+        },
+        "note": {
+          "name": "Anteckning",
+          "description": "Kort beskrivning av ändringen, sparas med säkerhetskopian."
+        }
+      }
+    },
+    "delete_view": {
+      "name": "Ta bort vy",
+      "description": "Tar bort vyn med angiven sökväg. Den nuvarande konfigurationen sparas först som en version.",
+      "fields": {
+        "dashboard": {
+          "name": "Instrumentpanel",
+          "description": "Instrumentpanelens URL-sökväg, t.ex. 'dashboard-hemma'. Använd 'lovelace' för standardpanelen."
+        },
+        "path": {
+          "name": "Vyns sökväg",
+          "description": "Vyns sökväg, t.ex. 'energi'."
+        },
+        "note": {
+          "name": "Anteckning",
+          "description": "Kort beskrivning av ändringen, sparas med säkerhetskopian."
         }
       }
     }

@@ -221,3 +221,74 @@ async def test_not_configured(hass: HomeAssistant, setup_lovelace: None) -> None
     with pytest.raises(ServiceValidationError) as err:
         await call(hass, "list_dashboards")
     assert err.value.translation_key == "not_configured"
+
+
+ENERGY_VIEW: dict[str, Any] = {"title": "Energi", "path": "energi", "cards": []}
+
+
+async def test_save_view_adds_and_replaces(
+    hass: HomeAssistant, config_entry: MockConfigEntry
+) -> None:
+    added = await call(
+        hass, "save_view", dashboard="dashboard-hemma", view=ENERGY_VIEW, note="el"
+    )
+    assert added["replaced"] is False
+    assert added["index"] == 1
+    assert added["views"] == [{"title": "Hem"}, {"path": "energi", "title": "Energi"}]
+    assert await stored_config(hass, "dashboard-hemma") == {
+        "views": [*HEMMA_CONFIG["views"], ENERGY_VIEW]
+    }
+
+    new_view = {**ENERGY_VIEW, "title": "Energi 2"}
+    replaced = await call(
+        hass, "save_view", dashboard="dashboard-hemma", view=new_view, position=0
+    )
+    assert replaced["replaced"] is True
+    assert replaced["index"] == 0
+    assert (await stored_config(hass, "dashboard-hemma"))["views"][0] == new_view
+
+    got = await call(hass, "get_view", dashboard="dashboard-hemma", path="energi")
+    assert got["view"] == new_view
+    assert got["index"] == 0
+
+    versions = (await call(hass, "list_versions", dashboard="dashboard-hemma"))[
+        "versions"
+    ]
+    assert len(versions) == 2
+    assert versions[1]["note"] == "Before add view energi: el"
+    assert versions[0]["note"] == "Before replace view energi"
+
+    deleted = await call(
+        hass, "delete_view", dashboard="dashboard-hemma", path="energi"
+    )
+    assert deleted["views"] == [{"title": "Hem"}]
+    assert await stored_config(hass, "dashboard-hemma") == HEMMA_CONFIG
+
+
+async def test_view_errors(hass: HomeAssistant, config_entry: MockConfigEntry) -> None:
+    with pytest.raises(ServiceValidationError) as err:
+        await call(hass, "get_view", dashboard="dashboard-hemma", path="energi")
+    assert err.value.translation_key == "view_not_found"
+
+    with pytest.raises(ServiceValidationError) as err:
+        await call(hass, "delete_view", dashboard="dashboard-hemma", path="energi")
+    assert err.value.translation_key == "view_not_found"
+
+    with pytest.raises(ServiceValidationError) as err:
+        await call(
+            hass, "save_view", dashboard="dashboard-hemma", view={"title": "No path"}
+        )
+    assert err.value.translation_key == "invalid_config"
+
+    # An auto-generated dashboard has no views to add to.
+    with pytest.raises(ServiceValidationError) as err:
+        await call(hass, "save_view", dashboard="dashboard-garaget", view=ENERGY_VIEW)
+    assert err.value.translation_key == "invalid_config"
+
+    with pytest.raises(ServiceValidationError) as err:
+        await call(hass, "save_view", dashboard=YAML_URL, view=ENERGY_VIEW)
+    assert err.value.translation_key in {
+        "dashboard_not_editable",
+        "dashboard_not_allowed",
+    }
+    assert await stored_config(hass, "dashboard-hemma") == HEMMA_CONFIG

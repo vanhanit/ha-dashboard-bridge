@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0
+
+- New actions `get_view`, `save_view` and `delete_view`: read, add, replace or remove one view by its path, without sending the whole dashboard. The whole dashboard is backed up first, as with every change.
+
 ## 0.1.0
 
 First release.

@@ -26,14 +26,20 @@ from .const import (
     ATTR_CONFIG,
     ATTR_DASHBOARD,
     ATTR_NOTE,
+    ATTR_PATH,
+    ATTR_POSITION,
     ATTR_VERSION_ID,
+    ATTR_VIEW,
     DOMAIN,
+    SERVICE_DELETE_VIEW,
     SERVICE_GET_CONFIG,
     SERVICE_GET_VERSION,
+    SERVICE_GET_VIEW,
     SERVICE_LIST_DASHBOARDS,
     SERVICE_LIST_VERSIONS,
     SERVICE_RESTORE_VERSION,
     SERVICE_SAVE_CONFIG,
+    SERVICE_SAVE_VIEW,
 )
 from .errors import NotConfiguredError
 
@@ -55,6 +61,22 @@ SCHEMAS: dict[str, vol.Schema] = {
     ),
     SERVICE_RESTORE_VERSION: vol.Schema(
         {**_DASHBOARD, vol.Required(ATTR_VERSION_ID): cv.string}
+    ),
+    SERVICE_GET_VIEW: vol.Schema({**_DASHBOARD, vol.Required(ATTR_PATH): cv.string}),
+    SERVICE_SAVE_VIEW: vol.Schema(
+        {
+            **_DASHBOARD,
+            vol.Required(ATTR_VIEW): dict,
+            vol.Optional(ATTR_POSITION): vol.All(vol.Coerce(int), vol.Range(min=0)),
+            vol.Optional(ATTR_NOTE, default=""): cv.string,
+        }
+    ),
+    SERVICE_DELETE_VIEW: vol.Schema(
+        {
+            **_DASHBOARD,
+            vol.Required(ATTR_PATH): cv.string,
+            vol.Optional(ATTR_NOTE, default=""): cv.string,
+        }
     ),
 }
 
@@ -98,6 +120,27 @@ async def _restore_version(hass: HomeAssistant, call: ServiceCall) -> dict[str, 
     )
 
 
+async def _get_view(hass: HomeAssistant, call: ServiceCall) -> dict[str, Any]:
+    return await _bridge(hass).async_get_view(
+        call.data[ATTR_DASHBOARD], call.data[ATTR_PATH]
+    )
+
+
+async def _save_view(hass: HomeAssistant, call: ServiceCall) -> dict[str, Any]:
+    return await _bridge(hass).async_save_view(
+        call.data[ATTR_DASHBOARD],
+        call.data[ATTR_VIEW],
+        call.data.get(ATTR_POSITION),
+        call.data[ATTR_NOTE],
+    )
+
+
+async def _delete_view(hass: HomeAssistant, call: ServiceCall) -> dict[str, Any]:
+    return await _bridge(hass).async_delete_view(
+        call.data[ATTR_DASHBOARD], call.data[ATTR_PATH], call.data[ATTR_NOTE]
+    )
+
+
 Handler = Callable[[HomeAssistant, ServiceCall], Awaitable[dict[str, Any]]]
 
 HANDLERS: dict[str, Handler] = {
@@ -107,6 +150,9 @@ HANDLERS: dict[str, Handler] = {
     SERVICE_LIST_VERSIONS: _list_versions,
     SERVICE_GET_VERSION: _get_version,
     SERVICE_RESTORE_VERSION: _restore_version,
+    SERVICE_GET_VIEW: _get_view,
+    SERVICE_SAVE_VIEW: _save_view,
+    SERVICE_DELETE_VIEW: _delete_view,
 }
 
 

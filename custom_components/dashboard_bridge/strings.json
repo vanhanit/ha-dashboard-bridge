@@ -44,6 +44,9 @@
     },
     "version_not_found": {
       "message": "Version {version_id} of dashboard {dashboard} does not exist."
+    },
+    "view_not_found": {
+      "message": "Dashboard {dashboard} has no view with path {path}."
     }
   },
   "services": {
@@ -115,6 +118,60 @@
         "version_id": {
           "name": "Version",
           "description": "ID of a stored version, from list_versions."
+        }
+      }
+    },
+    "get_view": {
+      "name": "Get view",
+      "description": "Returns one view of an allowed dashboard, found by its path, and a list of all views.",
+      "fields": {
+        "dashboard": {
+          "name": "Dashboard",
+          "description": "URL path of the dashboard, e.g. 'dashboard-hemma'. Use 'lovelace' for the default dashboard."
+        },
+        "path": {
+          "name": "View path",
+          "description": "The view's path, the part of the URL after the dashboard, e.g. 'energi'."
+        }
+      }
+    },
+    "save_view": {
+      "name": "Save view",
+      "description": "Adds a view to an allowed dashboard, or replaces the view with the same path. The rest of the dashboard is kept. The current config is stored as a version first.",
+      "fields": {
+        "dashboard": {
+          "name": "Dashboard",
+          "description": "URL path of the dashboard, e.g. 'dashboard-hemma'. Use 'lovelace' for the default dashboard."
+        },
+        "view": {
+          "name": "View",
+          "description": "The complete view config. It needs a 'path'."
+        },
+        "position": {
+          "name": "Position",
+          "description": "Where to put the view, 0 = first. Without it a new view goes last and a replaced view keeps its place."
+        },
+        "note": {
+          "name": "Note",
+          "description": "Short description of the change, kept with the backup."
+        }
+      }
+    },
+    "delete_view": {
+      "name": "Delete view",
+      "description": "Removes the view with the given path. The current config is stored as a version first.",
+      "fields": {
+        "dashboard": {
+          "name": "Dashboard",
+          "description": "URL path of the dashboard, e.g. 'dashboard-hemma'. Use 'lovelace' for the default dashboard."
+        },
+        "path": {
+          "name": "View path",
+          "description": "The view's path, e.g. 'energi'."
+        },
+        "note": {
+          "name": "Note",
+          "description": "Short description of the change, kept with the backup."
         }
       }
     }

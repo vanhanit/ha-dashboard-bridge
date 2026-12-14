@@ -59,3 +59,9 @@ class VersionNotFoundError(BridgeError):
     """The version does not exist."""
 
     key = "version_not_found"
+
+
+class ViewNotFoundError(BridgeError):
+    """The dashboard has no view with that path."""
+
+    key = "view_not_found"

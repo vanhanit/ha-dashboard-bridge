@@ -48,3 +48,55 @@ restore_version:
       required: true
       selector:
         text:
+get_view:
+  fields:
+    dashboard:
+      required: true
+      example: dashboard-hemma
+      selector:
+        text:
+    path:
+      required: true
+      example: energi
+      selector:
+        text:
+save_view:
+  fields:
+    dashboard:
+      required: true
+      example: dashboard-hemma
+      selector:
+        text:
+    view:
+      required: true
+      selector:
+        object:
+    position:
+      required: false
+      example: 1
+      selector:
+        number:
+          min: 0
+          max: 100
+          mode: box
+    note:
+      required: false
+      example: Added energy view
+      selector:
+        text:
+delete_view:
+  fields:
+    dashboard:
+      required: true
+      example: dashboard-hemma
+      selector:
+        text:
+    path:
+      required: true
+      example: energi
+      selector:
+        text:
+    note:
+      required: false
+      selector:
+        text:
