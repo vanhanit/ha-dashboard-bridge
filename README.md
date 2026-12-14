@@ -90,6 +90,8 @@ data:
     sections: []
 ```
 
+> **Templates in a config.** Home Assistant renders templates in the data of every action call, so a markdown card with `{{ states(...) }}` would be saved with the value of that moment. Wrap such strings in `{% raw %}…{% endraw %}` when you send them with an action; the card then gets the template itself.
+
 Undo the last change:
 
 ```yaml
