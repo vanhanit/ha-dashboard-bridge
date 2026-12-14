@@ -1,0 +1,122 @@
+{
+  "config": {
+    "abort": {
+      "single_instance_allowed": "Dashboard Bridge is already set up."
+    },
+    "step": {
+      "user": {
+        "title": "Dashboard Bridge",
+        "description": "Choose which dashboards the bridge may read and change. Dashboards not chosen here can't be read or changed through the bridge.",
+        "data": {
+          "allowed_dashboards": "Allowed dashboards",
+          "max_versions": "Versions to keep per dashboard"
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Dashboard Bridge",
+        "description": "Choose which dashboards the bridge may read and change.",
+        "data": {
+          "allowed_dashboards": "Allowed dashboards",
+          "max_versions": "Versions to keep per dashboard"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "not_configured": {
+      "message": "Dashboard Bridge is not set up."
+    },
+    "dashboard_not_allowed": {
+      "message": "Dashboard '{dashboard}' is not on the allow-list of Dashboard Bridge."
+    },
+    "dashboard_not_found": {
+      "message": "Dashboard '{dashboard}' does not exist."
+    },
+    "dashboard_not_editable": {
+      "message": "Dashboard '{dashboard}' is in {mode} mode and can't be saved."
+    },
+    "invalid_config": {
+      "message": "Invalid dashboard config: {reason}."
+    },
+    "version_not_found": {
+      "message": "Version '{version_id}' of dashboard '{dashboard}' does not exist."
+    }
+  },
+  "services": {
+    "list_dashboards": {
+      "name": "List dashboards",
+      "description": "Lists all dashboards and whether the bridge may change them.",
+      "fields": {}
+    },
+    "get_config": {
+      "name": "Get dashboard config",
+      "description": "Returns the config of an allowed dashboard.",
+      "fields": {
+        "dashboard": {
+          "name": "Dashboard",
+          "description": "URL path of the dashboard, e.g. 'dashboard-hemma'. Use 'lovelace' for the default dashboard."
+        }
+      }
+    },
+    "save_config": {
+      "name": "Save dashboard config",
+      "description": "Saves a new config for an allowed dashboard. The current config is stored as a version first.",
+      "fields": {
+        "dashboard": {
+          "name": "Dashboard",
+          "description": "URL path of the dashboard, e.g. 'dashboard-hemma'. Use 'lovelace' for the default dashboard."
+        },
+        "config": {
+          "name": "Config",
+          "description": "The complete dashboard config, with 'views'."
+        },
+        "note": {
+          "name": "Note",
+          "description": "Short description of the change, kept with the backup."
+        }
+      }
+    },
+    "list_versions": {
+      "name": "List versions",
+      "description": "Lists the stored versions of a dashboard, newest first.",
+      "fields": {
+        "dashboard": {
+          "name": "Dashboard",
+          "description": "URL path of the dashboard, e.g. 'dashboard-hemma'. Use 'lovelace' for the default dashboard."
+        }
+      }
+    },
+    "get_version": {
+      "name": "Get version",
+      "description": "Returns a stored version including its config.",
+      "fields": {
+        "dashboard": {
+          "name": "Dashboard",
+          "description": "URL path of the dashboard, e.g. 'dashboard-hemma'. Use 'lovelace' for the default dashboard."
+        },
+        "version_id": {
+          "name": "Version",
+          "description": "ID of a stored version, from list_versions."
+        }
+      }
+    },
+    "restore_version": {
+      "name": "Restore version",
+      "description": "Puts a stored version back. The current config is stored as a version first.",
+      "fields": {
+        "dashboard": {
+          "name": "Dashboard",
+          "description": "URL path of the dashboard, e.g. 'dashboard-hemma'. Use 'lovelace' for the default dashboard."
+        },
+        "version_id": {
+          "name": "Version",
+          "description": "ID of a stored version, from list_versions."
+        }
+      }
+    }
+  }
+}

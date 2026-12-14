@@ -1,0 +1,50 @@
+list_dashboards:
+get_config:
+  fields:
+    dashboard:
+      required: true
+      example: dashboard-hemma
+      selector:
+        text:
+save_config:
+  fields:
+    dashboard:
+      required: true
+      example: dashboard-hemma
+      selector:
+        text:
+    config:
+      required: true
+      selector:
+        object:
+    note:
+      required: false
+      example: Added energy view
+      selector:
+        text:
+list_versions:
+  fields:
+    dashboard:
+      required: true
+      selector:
+        text:
+get_version:
+  fields:
+    dashboard:
+      required: true
+      selector:
+        text:
+    version_id:
+      required: true
+      selector:
+        text:
+restore_version:
+  fields:
+    dashboard:
+      required: true
+      selector:
+        text:
+    version_id:
+      required: true
+      selector:
+        text:

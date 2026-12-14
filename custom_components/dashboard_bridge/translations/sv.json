@@ -1,0 +1,122 @@
+{
+  "config": {
+    "abort": {
+      "single_instance_allowed": "Dashboard Bridge är redan konfigurerad."
+    },
+    "step": {
+      "user": {
+        "title": "Dashboard Bridge",
+        "description": "Välj vilka kontrollpaneler bryggan får läsa och ändra. Paneler som inte väljs här kan inte läsas eller ändras via bryggan.",
+        "data": {
+          "allowed_dashboards": "Tillåtna kontrollpaneler",
+          "max_versions": "Antal versioner att spara per panel"
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Dashboard Bridge",
+        "description": "Välj vilka kontrollpaneler bryggan får läsa och ändra.",
+        "data": {
+          "allowed_dashboards": "Tillåtna kontrollpaneler",
+          "max_versions": "Antal versioner att spara per panel"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "not_configured": {
+      "message": "Dashboard Bridge är inte konfigurerad."
+    },
+    "dashboard_not_allowed": {
+      "message": "Kontrollpanelen '{dashboard}' finns inte på Dashboard Bridges lista över tillåtna paneler."
+    },
+    "dashboard_not_found": {
+      "message": "Kontrollpanelen '{dashboard}' finns inte."
+    },
+    "dashboard_not_editable": {
+      "message": "Kontrollpanelen '{dashboard}' är i {mode}-läge och kan inte sparas."
+    },
+    "invalid_config": {
+      "message": "Ogiltig panelkonfiguration: {reason}."
+    },
+    "version_not_found": {
+      "message": "Version '{version_id}' av kontrollpanelen '{dashboard}' finns inte."
+    }
+  },
+  "services": {
+    "list_dashboards": {
+      "name": "Lista kontrollpaneler",
+      "description": "Listar alla kontrollpaneler och om bryggan får ändra dem.",
+      "fields": {}
+    },
+    "get_config": {
+      "name": "Hämta panelkonfiguration",
+      "description": "Returnerar konfigurationen för en tillåten kontrollpanel.",
+      "fields": {
+        "dashboard": {
+          "name": "Kontrollpanel",
+          "description": "Kontrollpanelens URL-sökväg, t.ex. 'dashboard-hemma'. Använd 'lovelace' för standardpanelen."
+        }
+      }
+    },
+    "save_config": {
+      "name": "Spara panelkonfiguration",
+      "description": "Sparar en ny konfiguration för en tillåten kontrollpanel. Den nuvarande sparas först som en version.",
+      "fields": {
+        "dashboard": {
+          "name": "Kontrollpanel",
+          "description": "Kontrollpanelens URL-sökväg, t.ex. 'dashboard-hemma'. Använd 'lovelace' för standardpanelen."
+        },
+        "config": {
+          "name": "Konfiguration",
+          "description": "Hela panelkonfigurationen, med 'views'."
+        },
+        "note": {
+          "name": "Anteckning",
+          "description": "Kort beskrivning av ändringen, sparas med säkerhetskopian."
+        }
+      }
+    },
+    "list_versions": {
+      "name": "Lista versioner",
+      "description": "Listar sparade versioner av en kontrollpanel, nyaste först.",
+      "fields": {
+        "dashboard": {
+          "name": "Kontrollpanel",
+          "description": "Kontrollpanelens URL-sökväg, t.ex. 'dashboard-hemma'. Använd 'lovelace' för standardpanelen."
+        }
+      }
+    },
+    "get_version": {
+      "name": "Hämta version",
+      "description": "Returnerar en sparad version inklusive konfiguration.",
+      "fields": {
+        "dashboard": {
+          "name": "Kontrollpanel",
+          "description": "Kontrollpanelens URL-sökväg, t.ex. 'dashboard-hemma'. Använd 'lovelace' för standardpanelen."
+        },
+        "version_id": {
+          "name": "Version",
+          "description": "ID för en sparad version, från list_versions."
+        }
+      }
+    },
+    "restore_version": {
+      "name": "Återställ version",
+      "description": "Lägger tillbaka en sparad version. Den nuvarande sparas först som en version.",
+      "fields": {
+        "dashboard": {
+          "name": "Kontrollpanel",
+          "description": "Kontrollpanelens URL-sökväg, t.ex. 'dashboard-hemma'. Använd 'lovelace' för standardpanelen."
+        },
+        "version_id": {
+          "name": "Version",
+          "description": "ID för en sparad version, från list_versions."
+        }
+      }
+    }
+  }
+}
