@@ -31,19 +31,19 @@
       "message": "Dashboard Bridge är inte konfigurerad."
     },
     "dashboard_not_allowed": {
-      "message": "Kontrollpanelen '{dashboard}' finns inte på Dashboard Bridges lista över tillåtna paneler."
+      "message": "Kontrollpanelen {dashboard} finns inte på Dashboard Bridges lista över tillåtna paneler."
     },
     "dashboard_not_found": {
-      "message": "Kontrollpanelen '{dashboard}' finns inte."
+      "message": "Kontrollpanelen {dashboard} finns inte."
     },
     "dashboard_not_editable": {
-      "message": "Kontrollpanelen '{dashboard}' är i {mode}-läge och kan inte sparas."
+      "message": "Kontrollpanelen {dashboard} är i {mode}-läge och kan inte sparas."
     },
     "invalid_config": {
       "message": "Ogiltig panelkonfiguration: {reason}."
     },
     "version_not_found": {
-      "message": "Version '{version_id}' av kontrollpanelen '{dashboard}' finns inte."
+      "message": "Version {version_id} av kontrollpanelen {dashboard} finns inte."
     }
   },
   "services": {

@@ -31,19 +31,19 @@
       "message": "Dashboard Bridge is not set up."
     },
     "dashboard_not_allowed": {
-      "message": "Dashboard '{dashboard}' is not on the allow-list of Dashboard Bridge."
+      "message": "Dashboard {dashboard} is not on the allow-list of Dashboard Bridge."
     },
     "dashboard_not_found": {
-      "message": "Dashboard '{dashboard}' does not exist."
+      "message": "Dashboard {dashboard} does not exist."
     },
     "dashboard_not_editable": {
-      "message": "Dashboard '{dashboard}' is in {mode} mode and can't be saved."
+      "message": "Dashboard {dashboard} is in {mode} mode and can't be saved."
     },
     "invalid_config": {
       "message": "Invalid dashboard config: {reason}."
     },
     "version_not_found": {
-      "message": "Version '{version_id}' of dashboard '{dashboard}' does not exist."
+      "message": "Version {version_id} of dashboard {dashboard} does not exist."
     }
   },
   "services": {
