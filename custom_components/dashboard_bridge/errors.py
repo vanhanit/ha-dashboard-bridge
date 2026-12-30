@@ -61,6 +61,54 @@ class VersionNotFoundError(BridgeError):
     key = "version_not_found"
 
 
+class AutomationNotAllowedError(BridgeError):
+    """The automation is not on the allow-list."""
+
+    key = "automation_not_allowed"
+
+
+class AutomationCreateNotAllowedError(BridgeError):
+    """The bridge may not create automations."""
+
+    key = "automation_create_not_allowed"
+
+
+class AutomationNotFoundError(BridgeError):
+    """The automation does not exist, or wasn't made in the editor."""
+
+    key = "automation_not_found"
+
+
+class AutomationNotLoadedError(BridgeError):
+    """Home Assistant did not load the new automation."""
+
+    key = "automation_not_loaded"
+
+
+class AutomationConflictError(BridgeError):
+    """The automation was changed at the same time."""
+
+    key = "automation_conflict"
+
+
+class AutomationFileInvalidError(BridgeError):
+    """The automations file can't be read."""
+
+    key = "automation_file_invalid"
+
+
+class AutomationVersionNotFoundError(BridgeError):
+    """The version of the automation does not exist."""
+
+    key = "automation_version_not_found"
+
+
+class InvalidAutomationError(BridgeError):
+    """The config is not a valid automation."""
+
+    key = "invalid_automation"
+
+
 class ViewNotFoundError(BridgeError):
     """The dashboard has no view with that path."""
 

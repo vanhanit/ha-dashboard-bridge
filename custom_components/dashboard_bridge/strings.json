@@ -6,10 +6,16 @@
     "step": {
       "user": {
         "title": "Dashboard Bridge",
-        "description": "Choose which dashboards the bridge may read and change. Dashboards not chosen here can't be read or changed through the bridge.",
+        "description": "Choose which dashboards and automations the bridge may read and change. Everything else is refused.",
         "data": {
           "allowed_dashboards": "Allowed dashboards",
-          "max_versions": "Versions to keep per dashboard"
+          "allowed_automations": "Allowed automations",
+          "create_automations": "May create new automations",
+          "max_versions": "Versions to keep per dashboard and automation"
+        },
+        "data_description": {
+          "allowed_automations": "Only automations made in the automation editor can be chosen. New ones the bridge creates are added here.",
+          "create_automations": "A new automation starts switched off."
         }
       }
     }
@@ -18,10 +24,16 @@
     "step": {
       "init": {
         "title": "Dashboard Bridge",
-        "description": "Choose which dashboards the bridge may read and change.",
+        "description": "Choose which dashboards and automations the bridge may read and change. Everything else is refused.",
         "data": {
           "allowed_dashboards": "Allowed dashboards",
-          "max_versions": "Versions to keep per dashboard"
+          "allowed_automations": "Allowed automations",
+          "create_automations": "May create new automations",
+          "max_versions": "Versions to keep per dashboard and automation"
+        },
+        "data_description": {
+          "allowed_automations": "Only automations made in the automation editor can be chosen. New ones the bridge creates are added here.",
+          "create_automations": "A new automation starts switched off."
         }
       }
     }
@@ -47,7 +59,15 @@
     },
     "view_not_found": {
       "message": "Dashboard {dashboard} has no view with path {path}."
-    }
+    },
+    "automation_not_allowed": "Automation {automation} is not on the allow-list of Dashboard Bridge.",
+    "automation_create_not_allowed": "Dashboard Bridge may not create automations. Allow it in the integration's settings.",
+    "automation_not_found": "Automation {automation} does not exist, or was not made in the automation editor.",
+    "automation_not_loaded": "Home Assistant did not load the new automation, so it was removed again. Check that configuration.yaml is valid and includes automations.yaml.",
+    "automation_conflict": "Automation {automation} was changed by someone else at the same time. Read it again and retry.",
+    "automation_file_invalid": "automations.yaml can't be read: {reason}.",
+    "automation_version_not_found": "Version {version_id} of automation {automation} does not exist.",
+    "invalid_automation": "Invalid automation: {reason}."
   },
   "services": {
     "list_dashboards": {
@@ -172,6 +192,91 @@
         "note": {
           "name": "Note",
           "description": "Short description of the change, kept with the backup."
+        }
+      }
+    },
+    "list_automations": {
+      "name": "List automations",
+      "description": "Lists the automations made in the automation editor and whether the bridge may change them.",
+      "fields": {}
+    },
+    "get_automation": {
+      "name": "Get automation",
+      "description": "Returns the config of an allowed automation.",
+      "fields": {
+        "automation": {
+          "name": "Automation",
+          "description": "Entity ID or id of the automation, e.g. 'automation.varning_frysrisk'."
+        }
+      }
+    },
+    "save_automation": {
+      "name": "Save automation",
+      "description": "Replaces an allowed automation, or creates a new one that starts switched off. The config is checked first, and the current one is stored as a version.",
+      "fields": {
+        "automation": {
+          "name": "Automation",
+          "description": "Entity ID or id of the automation to replace. Leave it out to create a new one."
+        },
+        "config": {
+          "name": "Config",
+          "description": "The complete automation, as an object or as YAML text. Templates are rendered before the action gets them, so put the YAML text between raw tags."
+        },
+        "note": {
+          "name": "Note",
+          "description": "Short description of the change, kept with the backup."
+        }
+      }
+    },
+    "delete_automation": {
+      "name": "Delete automation",
+      "description": "Removes an allowed automation. It is stored as a version first.",
+      "fields": {
+        "automation": {
+          "name": "Automation",
+          "description": "Entity ID or id of the automation, e.g. 'automation.varning_frysrisk'."
+        },
+        "note": {
+          "name": "Note",
+          "description": "Short description of the change, kept with the backup."
+        }
+      }
+    },
+    "list_automation_versions": {
+      "name": "List automation versions",
+      "description": "Lists the stored versions of an automation, newest first.",
+      "fields": {
+        "automation": {
+          "name": "Automation",
+          "description": "Entity ID or id of the automation, e.g. 'automation.varning_frysrisk'."
+        }
+      }
+    },
+    "get_automation_version": {
+      "name": "Get automation version",
+      "description": "Returns a stored version of an automation including its config.",
+      "fields": {
+        "automation": {
+          "name": "Automation",
+          "description": "Entity ID or id of the automation, e.g. 'automation.varning_frysrisk'."
+        },
+        "version_id": {
+          "name": "Version",
+          "description": "ID of a stored version, from list_automation_versions."
+        }
+      }
+    },
+    "restore_automation_version": {
+      "name": "Restore automation version",
+      "description": "Puts a stored version back, also after the automation was deleted. The current config is stored as a version first.",
+      "fields": {
+        "automation": {
+          "name": "Automation",
+          "description": "Entity ID or id of the automation, e.g. 'automation.varning_frysrisk'."
+        },
+        "version_id": {
+          "name": "Version",
+          "description": "ID of a stored version, from list_automation_versions."
         }
       }
     }

@@ -100,3 +100,66 @@ delete_view:
       required: false
       selector:
         text:
+list_automations:
+get_automation:
+  fields:
+    automation:
+      required: true
+      example: automation.varning_frysrisk
+      selector:
+        text:
+save_automation:
+  fields:
+    automation:
+      required: false
+      example: automation.varning_frysrisk
+      selector:
+        text:
+    config:
+      required: true
+      selector:
+        object:
+    note:
+      required: false
+      selector:
+        text:
+delete_automation:
+  fields:
+    automation:
+      required: true
+      example: automation.varning_frysrisk
+      selector:
+        text:
+    note:
+      required: false
+      selector:
+        text:
+list_automation_versions:
+  fields:
+    automation:
+      required: true
+      example: automation.varning_frysrisk
+      selector:
+        text:
+get_automation_version:
+  fields:
+    automation:
+      required: true
+      example: automation.varning_frysrisk
+      selector:
+        text:
+    version_id:
+      required: true
+      selector:
+        text:
+restore_automation_version:
+  fields:
+    automation:
+      required: true
+      example: automation.varning_frysrisk
+      selector:
+        text:
+    version_id:
+      required: true
+      selector:
+        text:

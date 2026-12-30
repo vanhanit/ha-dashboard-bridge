@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0
+
+- New actions to list, read, save, delete and restore automations made in the automation editor, with the same allow-list and backups as for dashboards.
+- Two new settings: allowed automations (none by default) and whether the bridge may create new ones (off by default). New automations start switched off.
+- An automation is checked like in Home Assistant's own editor before it is saved.
+
 ## 0.2.0
 
 - New actions `get_view`, `save_view` and `delete_view`: read, add, replace or remove one view by its path, without sending the whole dashboard. The whole dashboard is backed up first, as with every change.

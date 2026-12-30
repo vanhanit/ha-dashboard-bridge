@@ -6,10 +6,16 @@
     "step": {
       "user": {
         "title": "Dashboard Bridge",
-        "description": "Välj vilka kontrollpaneler bryggan får läsa och ändra. Paneler som inte väljs här kan inte läsas eller ändras via bryggan.",
+        "description": "Välj vilka kontrollpaneler och automationer bryggan får läsa och ändra. Allt annat nekas.",
         "data": {
           "allowed_dashboards": "Tillåtna kontrollpaneler",
-          "max_versions": "Antal versioner att spara per panel"
+          "allowed_automations": "Tillåtna automationer",
+          "create_automations": "Får skapa nya automationer",
+          "max_versions": "Antal versioner att spara per kontrollpanel och automation"
+        },
+        "data_description": {
+          "allowed_automations": "Bara automationer som är gjorda i automationsredigeraren kan väljas. Nya som bryggan skapar läggs till här.",
+          "create_automations": "En ny automation är avstängd från början."
         }
       }
     }
@@ -18,10 +24,16 @@
     "step": {
       "init": {
         "title": "Dashboard Bridge",
-        "description": "Välj vilka kontrollpaneler bryggan får läsa och ändra.",
+        "description": "Välj vilka kontrollpaneler och automationer bryggan får läsa och ändra. Allt annat nekas.",
         "data": {
           "allowed_dashboards": "Tillåtna kontrollpaneler",
-          "max_versions": "Antal versioner att spara per panel"
+          "allowed_automations": "Tillåtna automationer",
+          "create_automations": "Får skapa nya automationer",
+          "max_versions": "Antal versioner att spara per kontrollpanel och automation"
+        },
+        "data_description": {
+          "allowed_automations": "Bara automationer som är gjorda i automationsredigeraren kan väljas. Nya som bryggan skapar läggs till här.",
+          "create_automations": "En ny automation är avstängd från början."
         }
       }
     }
@@ -47,7 +59,15 @@
     },
     "view_not_found": {
       "message": "Instrumentpanelen {dashboard} har ingen vy med sökvägen {path}."
-    }
+    },
+    "automation_not_allowed": "Automationen {automation} finns inte på listan över tillåtna i Dashboard Bridge.",
+    "automation_create_not_allowed": "Dashboard Bridge får inte skapa automationer. Tillåt det i integrationens inställningar.",
+    "automation_not_found": "Automationen {automation} finns inte, eller är inte gjord i automationsredigeraren.",
+    "automation_not_loaded": "Home Assistant läste inte in den nya automationen, så den togs bort igen. Kontrollera att configuration.yaml är giltig och inkluderar automations.yaml.",
+    "automation_conflict": "Automationen {automation} ändrades av någon annan samtidigt. Läs den igen och försök på nytt.",
+    "automation_file_invalid": "automations.yaml kan inte läsas: {reason}.",
+    "automation_version_not_found": "Version {version_id} av automationen {automation} finns inte.",
+    "invalid_automation": "Ogiltig automation: {reason}."
   },
   "services": {
     "list_dashboards": {
@@ -172,6 +192,91 @@
         "note": {
           "name": "Anteckning",
           "description": "Kort beskrivning av ändringen, sparas med säkerhetskopian."
+        }
+      }
+    },
+    "list_automations": {
+      "name": "Lista automationer",
+      "description": "Listar automationer som är gjorda i automationsredigeraren och om bryggan får ändra dem.",
+      "fields": {}
+    },
+    "get_automation": {
+      "name": "Hämta automation",
+      "description": "Returnerar konfigurationen för en tillåten automation.",
+      "fields": {
+        "automation": {
+          "name": "Automation",
+          "description": "Automationens entitets-ID eller id, t.ex. 'automation.varning_frysrisk'."
+        }
+      }
+    },
+    "save_automation": {
+      "name": "Spara automation",
+      "description": "Ersätter en tillåten automation, eller skapar en ny som är avstängd från början. Konfigurationen kontrolleras först, och den nuvarande sparas som en version.",
+      "fields": {
+        "automation": {
+          "name": "Automation",
+          "description": "Entitets-ID eller id för automationen som ska ersättas. Utelämna för att skapa en ny."
+        },
+        "config": {
+          "name": "Konfiguration",
+          "description": "Hela automationen, som objekt eller YAML-text. Mallar räknas ut innan åtgärden får dem, så sätt YAML-texten mellan raw-taggar."
+        },
+        "note": {
+          "name": "Anteckning",
+          "description": "Kort beskrivning av ändringen, sparas med säkerhetskopian."
+        }
+      }
+    },
+    "delete_automation": {
+      "name": "Ta bort automation",
+      "description": "Tar bort en tillåten automation. Den sparas som en version först.",
+      "fields": {
+        "automation": {
+          "name": "Automation",
+          "description": "Automationens entitets-ID eller id, t.ex. 'automation.varning_frysrisk'."
+        },
+        "note": {
+          "name": "Anteckning",
+          "description": "Kort beskrivning av ändringen, sparas med säkerhetskopian."
+        }
+      }
+    },
+    "list_automation_versions": {
+      "name": "Lista automationsversioner",
+      "description": "Listar sparade versioner av en automation, nyaste först.",
+      "fields": {
+        "automation": {
+          "name": "Automation",
+          "description": "Automationens entitets-ID eller id, t.ex. 'automation.varning_frysrisk'."
+        }
+      }
+    },
+    "get_automation_version": {
+      "name": "Hämta automationsversion",
+      "description": "Returnerar en sparad version av en automation med dess konfiguration.",
+      "fields": {
+        "automation": {
+          "name": "Automation",
+          "description": "Automationens entitets-ID eller id, t.ex. 'automation.varning_frysrisk'."
+        },
+        "version_id": {
+          "name": "Version",
+          "description": "ID för en sparad version, från list_automation_versions."
+        }
+      }
+    },
+    "restore_automation_version": {
+      "name": "Återställ automationsversion",
+      "description": "Lägger tillbaka en sparad version, även om automationen har tagits bort. Den nuvarande konfigurationen sparas som en version först.",
+      "fields": {
+        "automation": {
+          "name": "Automation",
+          "description": "Automationens entitets-ID eller id, t.ex. 'automation.varning_frysrisk'."
+        },
+        "version_id": {
+          "name": "Version",
+          "description": "ID för en sparad version, från list_automation_versions."
         }
       }
     }

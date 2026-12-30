@@ -7,17 +7,17 @@ from typing import Any
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.storage import Store
 
-from .const import STORAGE_KEY, STORAGE_VERSION
+from .const import STORAGE_VERSION
 from .history import VersionHistory
 
 
 class HistoryStore:
     """Load and save :class:`VersionHistory` in ``.storage``."""
 
-    def __init__(self, hass: HomeAssistant) -> None:
+    def __init__(self, hass: HomeAssistant, key: str) -> None:
         """Initialize the store."""
         self._store: Store[dict[str, Any]] = Store(
-            hass, STORAGE_VERSION, STORAGE_KEY, private=True, atomic_writes=True
+            hass, STORAGE_VERSION, key, private=True, atomic_writes=True
         )
 
     async def async_load(self, max_versions: int) -> VersionHistory:

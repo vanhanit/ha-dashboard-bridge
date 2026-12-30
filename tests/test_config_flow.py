@@ -8,7 +8,9 @@ from homeassistant.data_entry_flow import FlowResultType
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.dashboard_bridge.const import (
+    CONF_ALLOWED_AUTOMATIONS,
     CONF_ALLOWED_DASHBOARDS,
+    CONF_CREATE_AUTOMATIONS,
     CONF_MAX_VERSIONS,
     DOMAIN,
 )
@@ -33,6 +35,8 @@ async def test_user_flow(hass: HomeAssistant, setup_lovelace: None) -> None:
     assert result["type"] is FlowResultType.CREATE_ENTRY
     assert result["options"] == {
         CONF_ALLOWED_DASHBOARDS: ["dashboard-hemma"],
+        CONF_ALLOWED_AUTOMATIONS: [],
+        CONF_CREATE_AUTOMATIONS: False,
         CONF_MAX_VERSIONS: 10,
     }
 
@@ -56,4 +60,4 @@ async def test_options_flow(hass: HomeAssistant, config_entry: MockConfigEntry) 
     )
     assert result["type"] is FlowResultType.CREATE_ENTRY
     await hass.async_block_till_done()
-    assert config_entry.runtime_data.allowed == {"dashboard-garaget"}
+    assert config_entry.runtime_data.dashboards.allowed == {"dashboard-garaget"}
