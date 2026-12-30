@@ -60,14 +60,30 @@
     "view_not_found": {
       "message": "Instrumentpanelen {dashboard} har ingen vy med sökvägen {path}."
     },
-    "automation_not_allowed": "Automationen {automation} finns inte på listan över tillåtna i Dashboard Bridge.",
-    "automation_create_not_allowed": "Dashboard Bridge får inte skapa automationer. Tillåt det i integrationens inställningar.",
-    "automation_not_found": "Automationen {automation} finns inte, eller är inte gjord i automationsredigeraren.",
-    "automation_not_loaded": "Home Assistant läste inte in den nya automationen, så den togs bort igen. Kontrollera att configuration.yaml är giltig och inkluderar automations.yaml.",
-    "automation_conflict": "Automationen {automation} ändrades av någon annan samtidigt. Läs den igen och försök på nytt.",
-    "automation_file_invalid": "automations.yaml kan inte läsas: {reason}.",
-    "automation_version_not_found": "Version {version_id} av automationen {automation} finns inte.",
-    "invalid_automation": "Ogiltig automation: {reason}."
+    "automation_not_allowed": {
+      "message": "Automationen {automation} finns inte på listan över tillåtna i Dashboard Bridge."
+    },
+    "automation_create_not_allowed": {
+      "message": "Dashboard Bridge får inte skapa automationer. Tillåt det i integrationens inställningar."
+    },
+    "automation_not_found": {
+      "message": "Automationen {automation} finns inte, eller är inte gjord i automationsredigeraren."
+    },
+    "automation_not_loaded": {
+      "message": "Home Assistant läste inte in den nya automationen, så den togs bort igen. Kontrollera att configuration.yaml är giltig och inkluderar automations.yaml."
+    },
+    "automation_conflict": {
+      "message": "Automationen {automation} ändrades av någon annan samtidigt. Läs den igen och försök på nytt."
+    },
+    "automation_file_invalid": {
+      "message": "automations.yaml kan inte läsas: {reason}."
+    },
+    "automation_version_not_found": {
+      "message": "Version {version_id} av automationen {automation} finns inte."
+    },
+    "invalid_automation": {
+      "message": "Ogiltig automation: {reason}."
+    }
   },
   "services": {
     "list_dashboards": {

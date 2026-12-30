@@ -60,14 +60,30 @@
     "view_not_found": {
       "message": "Dashboard {dashboard} has no view with path {path}."
     },
-    "automation_not_allowed": "Automation {automation} is not on the allow-list of Dashboard Bridge.",
-    "automation_create_not_allowed": "Dashboard Bridge may not create automations. Allow it in the integration's settings.",
-    "automation_not_found": "Automation {automation} does not exist, or was not made in the automation editor.",
-    "automation_not_loaded": "Home Assistant did not load the new automation, so it was removed again. Check that configuration.yaml is valid and includes automations.yaml.",
-    "automation_conflict": "Automation {automation} was changed by someone else at the same time. Read it again and retry.",
-    "automation_file_invalid": "automations.yaml can't be read: {reason}.",
-    "automation_version_not_found": "Version {version_id} of automation {automation} does not exist.",
-    "invalid_automation": "Invalid automation: {reason}."
+    "automation_not_allowed": {
+      "message": "Automation {automation} is not on the allow-list of Dashboard Bridge."
+    },
+    "automation_create_not_allowed": {
+      "message": "Dashboard Bridge may not create automations. Allow it in the integration's settings."
+    },
+    "automation_not_found": {
+      "message": "Automation {automation} does not exist, or was not made in the automation editor."
+    },
+    "automation_not_loaded": {
+      "message": "Home Assistant did not load the new automation, so it was removed again. Check that configuration.yaml is valid and includes automations.yaml."
+    },
+    "automation_conflict": {
+      "message": "Automation {automation} was changed by someone else at the same time. Read it again and retry."
+    },
+    "automation_file_invalid": {
+      "message": "automations.yaml can't be read: {reason}."
+    },
+    "automation_version_not_found": {
+      "message": "Version {version_id} of automation {automation} does not exist."
+    },
+    "invalid_automation": {
+      "message": "Invalid automation: {reason}."
+    }
   },
   "services": {
     "list_dashboards": {
